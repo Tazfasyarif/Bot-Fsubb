@@ -155,7 +155,7 @@ async def start_command(client: Client, message: Message):
         reply_markup = InlineKeyboardMarkup([
             [
                 InlineKeyboardButton("📌 ᴀʙᴏᴜᴛ", callback_data='about'),
-                InlineKeyboardButton("🦋 ᴀꜱᴜᴘᴀɴ", url='https://t.me/+iOWb5yQyWaViODZl')
+                InlineKeyboardButton("🦋 ᴀꜱᴜᴘᴀɴ", url='https://t.me/eternalscales')
             ],
             [InlineKeyboardButton("⚙️ ʜᴇʟᴘ ᴄᴏᴍᴍᴀɴᴅꜱ", callback_data='help')],
             [InlineKeyboardButton("🔗 ꜱʜᴀʀᴇ ʙᴏᴛ", url='https://telegram.me/share/url?text=%2A%2ABest%20Adult%20Network%20in%20Telegram%2A%2A%0A%0Ahttps://t.me/ZonaDewasaNew%0A%0A%2A%2AJoin%20Now%2A%2A')],

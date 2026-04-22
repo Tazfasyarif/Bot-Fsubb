@@ -79,7 +79,7 @@ async def cb_handler(client: Bot, query: CallbackQuery):
             mention=query.from_user.mention, id=query.from_user.id
         ), reply_markup=InlineKeyboardMarkup([
             [InlineKeyboardButton("📌 About", callback_data='about'),
-             InlineKeyboardButton("👤 Owner", url='https://t.me/RimZoHun')],
+             InlineKeyboardButton("👤 Owner", url='https://t.me/bytzqw')],
             [InlineKeyboardButton("⚙️ Help Commands", callback_data='help')],
             [InlineKeyboardButton("🔗 Share Bot", url='https://telegram.me/share/url?text=%2A%2ABest%20Adult%20Network%20in%20Telegram%2A%2A%0A%0Ahttps://t.me/ZonaDewasaNew%0A%0A%2A%2AJoin%20Now%2A%2A')]
         ]))
