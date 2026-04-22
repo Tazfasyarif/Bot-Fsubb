@@ -16,8 +16,7 @@ API_HASH = os.environ.get("API_HASH", "c94e28d851da859a7bd20a0280f45032")
 CHANNEL_ID = int(os.environ.get("CHANNEL_ID", "-1003731832825"))
 
 #OWNER ID
-OWNER_IDS = [1250829780, 1677508415]
-OWNER_ID = OWNER_IDS[0]
+OWNER_ID = int(os.environ.get("OWNER_ID", "1677508415"))
 
 #Port
 PORT = os.environ.get("PORT", "8080")
@@ -39,16 +38,16 @@ DUP_MIN_LENGTH = int(os.environ.get("DUP_MIN_LENGTH", "20"))    # Min panjang ka
 
 # FSUB START - Untuk user yang pertama kali /start (tanpa link)
 FSUB_START_1 = int(os.environ.get("FSUB_START_1", "-1001693596900"))
-FSUB_START_2 = int(os.environ.get("FSUB_START_2", "0"))
+FSUB_START_2 = int(os.environ.get("FSUB_START_2", "-1003846156104"))
 FSUB_START_3 = int(os.environ.get("FSUB_START_3", "0"))
 FSUB_START_4 = int(os.environ.get("FSUB_START_4", "0"))
 FSUB_START_5 = int(os.environ.get("FSUB_START_5", "0"))
 FSUB_START_6 = int(os.environ.get("FSUB_START_6", "0"))
 
 # FSUB LINK - Untuk user yang mengakses link dari bot
-FSUB_LINK_1 = int(os.environ.get("FSUB_LINK_1", "0"))
-FSUB_LINK_2 = int(os.environ.get("FSUB_LINK_2", "0"))
-FSUB_LINK_3 = int(os.environ.get("FSUB_LINK_3", "0"))
+FSUB_LINK_1 = int(os.environ.get("FSUB_LINK_1", "-1003843350981"))
+FSUB_LINK_2 = int(os.environ.get("FSUB_LINK_2", "-1003846156104"))
+FSUB_LINK_3 = int(os.environ.get("FSUB_LINK_3", "-1003407330173"))
 FSUB_LINK_4 = int(os.environ.get("FSUB_LINK_4", "0"))
 FSUB_LINK_5 = int(os.environ.get("FSUB_LINK_5", "0"))
 FSUB_LINK_6 = int(os.environ.get("FSUB_LINK_6", "0"))
@@ -232,9 +231,7 @@ try:
         ADMINS.append(int(x))
 except ValueError:
     raise Exception("Your Admins list does not contain valid integers.")
-for owner in OWNER_IDS:
-    if owner not in ADMINS:
-        ADMINS.append(owner)
+ADMINS.append(OWNER_ID)
 
 AUTO_DEL = os.environ.get("AUTO_DEL", "False")
 DEL_TIMER = int(os.environ.get("DEL_TIMER", "3000"))
