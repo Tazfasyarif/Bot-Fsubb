@@ -1,0 +1,20 @@
+[Unit]
+Description=RimFSub Telegram Bot
+After=network.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/root/rimfsub
+ExecStart=/usr/bin/python3 main.py
+Restart=always
+RestartSec=10
+StandardOutput=append:/var/log/rimfsub.log
+StandardError=append:/var/log/rimfsub.log
+
+# Memory limit to prevent OOM killing other services
+MemoryMax=512M
+MemoryHigh=400M
+
+[Install]
+WantedBy=multi-user.target
