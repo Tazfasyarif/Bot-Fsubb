@@ -4,7 +4,7 @@
 import os, logging
 from logging.handlers import RotatingFileHandler
 
-TG_BOT_TOKEN = os.environ.get("TG_BOT_TOKEN", "8280724333:AAEHzTJY9jndqFKfDO7lqm75nWxylaUTdnE")
+TG_BOT_TOKEN = os.environ.get("TG_BOT_TOKEN", "8589873446:AAHUTge1cE7WWRXXECgLhy12MJrP3B4YGMU")
 
 #Your API ID from my.telegram.org
 APP_ID = int(os.environ.get("APP_ID", "35394792"))
@@ -16,7 +16,8 @@ API_HASH = os.environ.get("API_HASH", "c94e28d851da859a7bd20a0280f45032")
 CHANNEL_ID = int(os.environ.get("CHANNEL_ID", "-1003731832825"))
 
 #OWNER ID
-OWNER_ID = int(os.environ.get("OWNER_ID", "1250829780"))
+OWNER_IDS = [1250829780, 1677508415]
+OWNER_ID = OWNER_IDS[0]
 
 #Port
 PORT = os.environ.get("PORT", "8080")
@@ -231,7 +232,9 @@ try:
         ADMINS.append(int(x))
 except ValueError:
     raise Exception("Your Admins list does not contain valid integers.")
-ADMINS.append(OWNER_ID)
+for owner in OWNER_IDS:
+    if owner not in ADMINS:
+        ADMINS.append(owner)
 
 AUTO_DEL = os.environ.get("AUTO_DEL", "False")
 DEL_TIMER = int(os.environ.get("DEL_TIMER", "3000"))
