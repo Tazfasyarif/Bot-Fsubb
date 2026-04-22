@@ -47,7 +47,7 @@ FSUB_START_6 = int(os.environ.get("FSUB_START_6", "0"))
 # FSUB LINK - Untuk user yang mengakses link dari bot
 FSUB_LINK_1 = int(os.environ.get("FSUB_LINK_1", "-1003843350981"))
 FSUB_LINK_2 = int(os.environ.get("FSUB_LINK_2", "-1003846156104"))
-FSUB_LINK_3 = int(os.environ.get("FSUB_LINK_3", "-1003407330173"))
+FSUB_LINK_3 = int(os.environ.get("FSUB_LINK_3", "0"))
 FSUB_LINK_4 = int(os.environ.get("FSUB_LINK_4", "0"))
 FSUB_LINK_5 = int(os.environ.get("FSUB_LINK_5", "0"))
 FSUB_LINK_6 = int(os.environ.get("FSUB_LINK_6", "0"))
