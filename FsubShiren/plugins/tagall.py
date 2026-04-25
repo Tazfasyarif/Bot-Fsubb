@@ -136,7 +136,7 @@ async def send_completion_message(client, chat_id, admin_name, duration_label, t
         f"⏱ <b>Durasi:</b> {duration_label}\n"
         f"👥 <b>Total Ditag:</b> {total_tagged} member\n\n"
         f"🗑 <i>Pesan ini akan dihapus dalam 10 menit.</i>\n\n"
-        f"@groupdanbotgratis"
+        f"@TOPSHIREN"
     )
     msg = await client.send_message(chat_id, text, parse_mode=ParseMode.HTML)
     await asyncio.sleep(600)  # 10 menit
@@ -355,7 +355,7 @@ async def run_tagall(
                 await client.send_message(
                     chat_id,
                     f"⏰ <b>Waktu tagall {duration_label} telah habis dan dihentikan otomatis.</b>\n\n"
-                    f"<blockquote>@groupdanbotgratis</blockquote>",
+                    f"<blockquote>@TOPSHIREN</blockquote>",
                     parse_mode=ParseMode.HTML,
                 )
                 break
@@ -369,12 +369,12 @@ async def run_tagall(
             )
             main_text = (replied.text or replied.caption) if replied else text
 
-            # Format: judul grup, lalu blockquote expandable (teks + mentions), lalu blockquote @groupdanbotgratis
+            # Format: judul grup, lalu blockquote expandable (teks + mentions), lalu blockquote @TOPSHIREN
             final_text = (
                 f"<b>{message.chat.title}</b>\n\n"
                 f"<blockquote>{main_text}\n\n"
                 f"{mentions}</blockquote>\n\n"
-                f"<blockquote>@groupdanbotgratis</blockquote>"
+                f"<blockquote>@TOPSHIREN</blockquote>"
             )
 
             buttons_stop = InlineKeyboardMarkup(
@@ -458,7 +458,7 @@ async def stoptag_callback(client, callback_query):
     if active_tasks.pop(chat_id, None):
         await callback_query.answer("✅ Tagall dihentikan!", show_alert=True)
         await callback_query.message.edit(
-            "🔴 <b>Tagall telah dihentikan.</b>\n\n<blockquote>@groupdanbotgratis</blockquote>",
+            "🔴 <b>Tagall telah dihentikan.</b>\n\n<blockquote>@TOPSHIREN</blockquote>",
             parse_mode=ParseMode.HTML,
         )
     else:
@@ -583,7 +583,7 @@ async def tagadmins_cmd(client, message):
                 base = (
                     f"<blockquote expandable>{text}\n\n"
                     f"{usertxt.strip()}</blockquote>\n\n"
-                    f"<blockquote>@groupdanbotgratis</blockquote>"
+                    f"<blockquote>@TOPSHIREN</blockquote>"
                 )
                 if replied:
                     await replied.reply_text(
@@ -606,7 +606,7 @@ async def tagadmins_cmd(client, message):
             base = (
                 f"<blockquote expandable>{text}\n\n"
                 f"{usertxt.strip()}</blockquote>\n\n"
-                f"<blockquote>@groupdanbotgratis</blockquote>"
+                f"<blockquote>@TOPSHIREN</blockquote>"
             )
             if replied:
                 await replied.reply_text(
@@ -634,7 +634,7 @@ async def tagadmins_cmd(client, message):
         f"👤 <b>Admin:</b> {admin_name}\n"
         f"👥 <b>Total Admin Ditag:</b> {total_tagged}\n\n"
         f"🗑 <i>Pesan ini akan dihapus dalam 10 menit.</i>\n\n"
-        f"@groupdanbotgratis",
+        f"@TOPSHIREN",
         parse_mode=ParseMode.HTML,
     )
     await proses.delete()
